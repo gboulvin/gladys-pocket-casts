@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-19
+
 ### Added
 
 - Pocket Casts account device: unplayed episodes and episodes in progress counters.
@@ -20,4 +22,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, weather provider, scene entries and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-pocket-casts/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-pocket-casts/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-pocket-casts/releases/tag/v1.1.0
