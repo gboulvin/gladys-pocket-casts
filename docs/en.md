@@ -1,6 +1,6 @@
 # Pocket Casts
 
-Pocket Casts account: number of unplayed podcast episodes
+Pocket Casts account: number of unplayed podcast episodes.
 
 ## Installation
 
@@ -10,12 +10,18 @@ Pocket Casts account: number of unplayed podcast episodes
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and enter the **email** and **password** of your Pocket Casts account (the password is stored as a secret and never logged), and optionally the refresh interval (10 minutes by default). Use the **Test the account** button to check them. The integration only needs Internet access (cloud): it talks to the Pocket Casts servers.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Discover the **Pocket Casts** device: it exposes the number of **unplayed episodes** (new releases not yet played) and of **episodes in progress**.
+
+## Scenes and dashboards
+
+- **Trigger** _New episodes_: fires when the unplayed count goes up. Variables: `unplayed`, `new_count`, `latest_title`, `latest_podcast`.
+- **Action** _Refresh Pocket Casts_: reads the account now, outputs `unplayed` and `in_progress`.
+- **Widget** _Podcasts_: both counters and a refresh button.
 
 ## Help
 
-A question or a problem? Ask on the [Gladys community forum](https://community.gladysassistant.com) or open an issue on the [GitHub repository](https://github.com/gboulvin/gladys-pocket-casts/issues).
+A question or a problem? Ask on the [Gladys community forum](https://community.gladysassistant.com) or open an issue on the [GitHub repository](https://github.com/gboulvin/gladys-pocket-casts/issues). Pocket Casts has no official public API: this integration uses the web player API, as Home Assistant does.

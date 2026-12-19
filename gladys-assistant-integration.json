@@ -3,177 +3,235 @@
   "type": "device",
   "name": "Pocket Casts",
   "description": {
-    "en": "Pocket Casts account: number of unplayed podcast episodes",
-    "fr": "Intégration Pocket Casts pour Gladys Assistant.",
-    "de": "Pocket Casts-Integration für Gladys Assistant.",
-    "es": "Integración de Pocket Casts para Gladys Assistant."
+    "en": "Track your Pocket Casts unplayed podcast episodes in Gladys",
+    "fr": "Suivez vos épisodes de podcasts non lus Pocket Casts dans Gladys",
+    "de": "Ungehörte Pocket-Casts-Podcastfolgen in Gladys verfolgen",
+    "es": "Sigue tus episodios de podcast sin reproducir de Pocket Casts"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-pocket-casts:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-pocket-casts/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the email and password of your Pocket Casts account. They are only used to read your episode counts.",
+        "fr": "Saisissez l'email et le mot de passe de votre compte Pocket Casts. Ils servent uniquement à lire vos compteurs d'épisodes.",
+        "de": "Gib E-Mail und Passwort deines Pocket-Casts-Kontos ein. Sie dienen nur dazu, deine Folgenzähler zu lesen.",
+        "es": "Introduce el correo y la contraseña de tu cuenta de Pocket Casts. Solo sirven para leer tus contadores de episodios."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://pocketcasts.com",
+          "label": {
+            "en": "Pocket Casts",
+            "fr": "Pocket Casts",
+            "de": "Pocket Casts",
+            "es": "Pocket Casts"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "du@beispiel.de",
+        "es": "tu@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the account is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du compte, en secondes (une minute minimum).",
+        "de": "Wie oft das Konto gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la cuenta, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 600,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_account",
+      "label": {
+        "en": "Test the account",
+        "fr": "Tester le compte",
+        "de": "Konto testen",
+        "es": "Probar la cuenta"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_episodes",
+      "label": {
+        "en": "New episodes",
+        "fr": "Nouveaux épisodes",
+        "de": "Neue Folgen",
+        "es": "Nuevos episodios"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "New unplayed episodes appeared in your Pocket Casts account.",
+        "fr": "De nouveaux épisodes non lus sont apparus dans votre compte Pocket Casts.",
+        "de": "Neue ungehörte Folgen sind in deinem Pocket-Casts-Konto erschienen.",
+        "es": "Han aparecido nuevos episodios sin reproducir en tu cuenta de Pocket Casts."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Account",
+            "fr": "Compte",
+            "de": "Konto",
+            "es": "Cuenta"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "unplayed",
+          "type": "number",
+          "label": {
+            "en": "Unplayed episodes",
+            "fr": "Épisodes non lus",
+            "de": "Ungehörte Folgen",
+            "es": "Episodios sin reproducir"
+          }
+        },
+        {
+          "key": "new_count",
+          "type": "number",
+          "label": {
+            "en": "New episodes",
+            "fr": "Nouveaux épisodes",
+            "de": "Neue Folgen",
+            "es": "Nuevos episodios"
+          }
+        },
+        {
+          "key": "latest_title",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Latest episode",
+            "fr": "Dernier épisode",
+            "de": "Neueste Folge",
+            "es": "Último episodio"
+          }
+        },
+        {
+          "key": "latest_podcast",
+          "type": "string",
+          "label": {
+            "en": "Latest podcast",
+            "fr": "Dernier podcast",
+            "de": "Neuester Podcast",
+            "es": "Último podcast"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_account",
+      "label": {
+        "en": "Refresh Pocket Casts",
+        "fr": "Actualiser Pocket Casts",
+        "de": "Pocket Casts aktualisieren",
+        "es": "Actualizar Pocket Casts"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the account now and return the episode counts.",
+        "fr": "Lit le compte maintenant et renvoie les compteurs d'épisodes.",
+        "de": "Liest das Konto jetzt und liefert die Folgenzähler.",
+        "es": "Lee la cuenta ahora y devuelve los contadores de episodios."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "unplayed",
+          "type": "number",
+          "label": {
+            "en": "Unplayed episodes",
+            "fr": "Épisodes non lus",
+            "de": "Ungehörte Folgen",
+            "es": "Episodios sin reproducir"
+          }
+        },
+        {
+          "key": "in_progress",
+          "type": "number",
+          "label": {
+            "en": "In progress",
+            "fr": "En cours",
+            "de": "Begonnen",
+            "es": "En curso"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "podcasts_status",
+      "label": {
+        "en": "Podcasts",
+        "fr": "Podcasts",
+        "de": "Podcasts",
+        "es": "Podcasts"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Unplayed and in-progress episodes, with a refresh button.",
+        "fr": "Épisodes non lus et en cours, avec un bouton d'actualisation.",
+        "de": "Ungehörte und begonnene Folgen, mit Aktualisieren-Schaltfläche.",
+        "es": "Episodios sin reproducir y en curso, con botón de actualización."
+      },
+      "icon": "headphones",
+      "action_timeout_seconds": 30
     }
   ]
 }

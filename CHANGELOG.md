@@ -12,6 +12,12 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Pocket Casts integration, created from the Gladys JavaScript template.
+- Pocket Casts account device: unplayed episodes and episodes in progress counters.
+- `new_episodes` scene trigger, `refresh_account` scene action and `podcasts_status` dashboard widget.
+- Test button in the configuration; documentation and manifest texts in English, French, German and Spanish.
+
+### Removed
+
+- The template demo devices, weather provider, scene entries and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-pocket-casts/commits/main
