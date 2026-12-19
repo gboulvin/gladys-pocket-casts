@@ -1,21 +1,27 @@
 # Pocket Casts
 
-Pocket Casts-Integration für Gladys Assistant.
+Pocket-Casts-Konto: Anzahl ungehörter Podcast-Folgen.
 
 ## Installation
 
-1. Öffnen Sie in Gladys **Integrationen** und dann den Store für externe Integrationen.
-2. Suchen Sie **Pocket Casts** und klicken Sie auf **Installieren**.
-3. Warten Sie, bis der Container gestartet ist: Die Integration erscheint in der Liste.
+1. Öffne in Gladys **Integrationen** und dann den Store für externe Integrationen.
+2. Suche nach **Pocket Casts** und klicke auf **Installieren**.
+3. Warte, bis der Container startet: die Integration erscheint in der Liste.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Öffne den Tab **Konfiguration** und gib **E-Mail** und **Passwort** deines Pocket-Casts-Kontos ein (das Passwort wird als Geheimnis gespeichert und nie protokolliert), optional auch das Aktualisierungsintervall (standardmäßig 10 Minuten). Mit **Konto testen** prüfst du die Angaben. Die Integration braucht nur Internet (Cloud): sie fragt die Pocket-Casts-Server ab.
 
 ## Verwendung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Finde das Gerät **Pocket Casts**: es liefert die Anzahl **ungehörter Folgen** (neue, noch nicht gespielte Veröffentlichungen) und **begonnener Folgen**.
+
+## Szenen und Dashboards
+
+- **Auslöser** _Neue Folgen_: wird ausgelöst, wenn die Zahl ungehörter Folgen steigt. Variablen: `unplayed`, `new_count`, `latest_title`, `latest_podcast`.
+- **Aktion** _Pocket Casts aktualisieren_: liest das Konto sofort, liefert `unplayed` und `in_progress`.
+- **Widget** _Podcasts_: beide Zähler und eine Aktualisieren-Schaltfläche.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-pocket-casts/issues).
+Eine Frage oder ein Problem? Frage im [Gladys-Community-Forum](https://community.gladysassistant.com) oder eröffne ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-pocket-casts/issues). Pocket Casts hat keine offizielle öffentliche API: die Integration nutzt wie Home Assistant die API des Web-Players.
